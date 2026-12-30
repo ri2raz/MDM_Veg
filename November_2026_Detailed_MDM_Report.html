@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>विस्तृत मासिक प्रतिवेदन एवं सामग्री (वाउचर) विवरणी - नवम्बर 2026</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 8mm 9mm 8mm 9mm;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    font-family: 'Segoe UI', 'Nirmala UI', 'Mangal', sans-serif;
+    color: #0f172a;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    font-size: 8.2pt;
+    line-height: 1.25;
+  }
+  .page {
+    width: 100%;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: avoid; }
+
+  .banner {
+    border: 1.5px solid #1e40af;
+    background-color: #f0f7ff;
+    border-radius: 6px;
+    padding: 7px 10px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .banner-title {
+    font-size: 13pt;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  .banner-sub {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #2563eb;
+    margin-top: 2px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .kpi {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 5px 4px;
+    text-align: center;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .kpi.yellow { background: #fefce8; border-color: #fde047; }
+  .kpi.green { background: #ecfdf5; border-color: #86efac; }
+  .kpi-lbl { font-size: 6.2pt; color: #475569; font-weight: 600; white-space: nowrap; }
+  .kpi-val { font-size: 10pt; font-weight: 800; color: #0f172a; margin-top: 1px; }
+  .kpi.yellow .kpi-val { color: #854d0e; }
+  .kpi.green .kpi-val { color: #065f46; }
+
+  .sec-hdr {
+    background: #1e40af;
+    color: #fff;
+    font-weight: 700;
+    font-size: 8.2pt;
+    padding: 4px 8px;
+    border-radius: 4px 4px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sec-hdr .right { font-weight: 600; font-size: 7.5pt; }
+
+  table.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+    font-size: 7.8pt;
+  }
+  table.tbl th, table.tbl td {
+    border: 1px solid #cbd5e1;
+    padding: 3px 6px;
+  }
+  table.tbl th {
+    background: #f1f5f9;
+    font-weight: 700;
+    text-align: left;
+  }
+  table.tbl td.r, table.tbl th.r { text-align: right; }
+  table.tbl td.c, table.tbl th.c { text-align: center; }
+  table.tbl tr.tot {
+    background: #dbeafe;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  table.tbl tr.sub {
+    background: #f1f5f9;
+    font-weight: 700;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  /* Page 2 Daily Grid */
+  .days-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .day-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .day-hdr {
+    background: #f1f5f9;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 3.5px 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.8pt;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+  .day-card table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.2pt;
+  }
+  .day-card th, .day-card td {
+    border: 1px solid #e2e8f0;
+    padding: 2.3px 4px;
+  }
+  .day-card th {
+    background: #f8fafc;
+    font-weight: 700;
+    text-align: right;
+  }
+  .day-card th:first-child, .day-card td:first-child { text-align: left; }
+  .day-card td.r { text-align: right; }
+  .day-card td.c { text-align: center; }
+  .day-card tr.d-tot {
+    background: #f1f5f9;
+    font-weight: 800;
+  }
+
+  .grand-strip {
+    margin-top: 10px;
+    background: #dbeafe;
+    border: 1.2px solid #93c5fd;
+    border-radius: 4px;
+    padding: 5px 10px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 8.8pt;
+    color: #1e3a8a;
+  }
+
+  .sig-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 26px 40px 4px 40px;
+    font-size: 7.8pt;
+    color: #334155;
+  }
+  .sig-box {
+    border-top: 1px dashed #64748b;
+    padding-top: 4px;
+    text-align: center;
+    min-width: 165px;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="banner">
+    <div class="banner-title">विद्यालय से संबंधित मासिक प्रतिवेदन एवं वाउचर विवरणी</div>
+    <div class="banner-sub">माह: नवम्बर 2026 | प्रधानमंत्री पोषण शक्ति निर्माण योजना (MDM)</div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lbl">छात्र उपस्थिति (वर्ग 1-5)</div><div class="kpi-val">745 छात्र</div></div>
+    <div class="kpi"><div class="kpi-lbl">छात्र उपस्थिति (वर्ग 6-8)</div><div class="kpi-val">1,603 छात्र</div></div>
+    <div class="kpi"><div class="kpi-lbl">कुल छात्र उपस्थिति (I-VIII)</div><div class="kpi-val">2,348 छात्र</div></div>
+    <div class="kpi yellow"><div class="kpi-lbl">कुल चावल खपत</div><div class="kpi-val">314.950 kg</div></div>
+    <div class="kpi green"><div class="kpi-lbl">कुल व्यय महायोग (GRAND TOTAL)</div><div class="kpi-val">₹ 21,353.61</div></div>
+  </div>
+
+  <div class="sec-hdr"><span>B. प्राप्ति विवरणी (RECEIPTS SUMMARY)</span><span class="right">मात्रा / राशि (₹)</span></div>
+  <table class="tbl">
+    <tbody>
+      <tr><td>6. कुल लाभान्वित छात्रों की संख्या (वर्ग 1 से 5)</td><td class="r"><strong>745 छात्र</strong></td></tr>
+      <tr><td>7. कुल लाभान्वित छात्रों की संख्या (वर्ग 6 से 8)</td><td class="r"><strong>1,603 छात्र</strong></td></tr>
+      <tr><td>13. कुल योग परिवर्तन मूल्य (वर्ग 1 से 5) [745 छात्र × ₹6.78]</td><td class="r"><strong>₹ 5,051.10</strong></td></tr>
+      <tr><td>14. कुल योग परिवर्तन मूल्य (वर्ग 6 से 8) [1,603 छात्र × ₹10.17]</td><td class="r"><strong>₹ 16,302.51</strong></td></tr>
+      <tr class="tot"><td>कुल योग प्राप्ति राशि (GRAND TOTAL RECEIPTS)</td><td class="r">₹ 21,353.61</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div>
+      <div class="sec-hdr"><span>1. परिवर्तन मूल्य विवरणी (वर्ग 1 से 5)</span></div>
+      <table class="tbl">
+        <thead><tr><th>मद (Item)</th><th class="r">मात्रा × दर = राशि (Voucher Detail)</th></tr></thead>
+        <tbody>
+          <tr><td>(i) दाल</td><td class="r">8.020 kg × ₹100.00 = <strong>₹ 802.00</strong></td></tr>
+          <tr><td>(ii) मसाला / नमक</td><td class="r">2.235 kg × ₹180.00 = <strong>₹ 402.30</strong></td></tr>
+          <tr><td>(iii) तेल (सरसों तेल)</td><td class="r">3.725 Lit × ₹189.98 = <strong>₹ 707.72</strong></td></tr>
+          <tr><td colspan="2" style="background:#f8fafc;"><strong>(iv) सब्जी विवरणी:</strong></td></tr>
+          <tr><td>• आलू</td><td class="r">10.622 kg × ₹30.00 = <strong>₹ 318.66</strong></td></tr>
+          <tr><td>• हरी सब्जी</td><td class="r">13.960 kg × ₹39.00 = <strong>₹ 544.44</strong></td></tr>
+          <tr><td>• सोयाबीन</td><td class="r">1.325 kg × ₹92.00 = <strong>₹ 121.90</strong></td></tr>
+          <tr><td>• चना</td><td class="r">11.608 kg × ₹90.00 = <strong>₹ 1,044.72</strong></td></tr>
+          <tr class="sub"><td>[सब्जी कुल उप-योग]</td><td class="r">₹ 2,029.72</td></tr>
+          <tr><td>(v) जलावन</td><td class="r">79.240 kg × ₹14.00 = <strong>₹ 1,109.36</strong></td></tr>
+          <tr class="tot"><td>कुल योग (Sub-Total I-V)</td><td class="r">₹ 5,051.10</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="sec-hdr"><span>2. परिवर्तन मूल्य विवरणी (वर्ग 6 से 8)</span></div>
+      <table class="tbl">
+        <thead><tr><th>मद (Item)</th><th class="r">मात्रा × दर = राशि (Voucher Detail)</th></tr></thead>
+        <tbody>
+          <tr><td>(i) दाल</td><td class="r">26.610 kg × ₹100.00 = <strong>₹ 2,661.00</strong></td></tr>
+          <tr><td>(ii) मसाला / नमक</td><td class="r">8.303 kg × ₹180.00 = <strong>₹ 1,494.54</strong></td></tr>
+          <tr><td>(iii) तेल (सरसों तेल)</td><td class="r">11.393 Lit × ₹189.98 = <strong>₹ 2,164.51</strong></td></tr>
+          <tr><td colspan="2" style="background:#f8fafc;"><strong>(iv) सब्जी विवरणी:</strong></td></tr>
+          <tr><td>• आलू</td><td class="r">33.255 kg × ₹30.00 = <strong>₹ 997.65</strong></td></tr>
+          <tr><td>• हरी सब्जी</td><td class="r">45.269 kg × ₹39.00 = <strong>₹ 1,765.49</strong></td></tr>
+          <tr><td>• सोयाबीन</td><td class="r">6.150 kg × ₹92.00 = <strong>₹ 565.80</strong></td></tr>
+          <tr><td>• चना</td><td class="r">35.514 kg × ₹90.00 = <strong>₹ 3,196.26</strong></td></tr>
+          <tr class="sub"><td>[सब्जी कुल उप-योग]</td><td class="r">₹ 6,525.20</td></tr>
+          <tr><td>(v) जलावन</td><td class="r">246.947 kg × ₹14.00 = <strong>₹ 3,457.26</strong></td></tr>
+          <tr class="tot"><td>कुल योग (Sub-Total VI-VIII)</td><td class="r">₹ 16,302.51</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><span>2. मदवार मासिक संक्षिप्त रिपोर्ट (ITEM-WISE SUMMARY REPORT)</span><span class="right">दर अनुसार कुल व्यय</span></div>
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th class="c" style="width:5%;">क्र.</th>
+        <th style="width:24%;">मद (Item Name)</th>
+        <th class="c" style="width:17%;">वाउचर दर</th>
+        <th class="r" style="width:17%;">वर्ग 1 से 5 व्यय (₹)</th>
+        <th class="r" style="width:17%;">वर्ग 6 से 8 व्यय (₹)</th>
+        <th class="r" style="width:20%;">कुल व्यय (Grand Total ₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="c">1</td><td>दाल</td><td class="c">₹ 100.0 / kg</td><td class="r">₹ 802.00</td><td class="r">₹ 2,661.00</td><td class="r"><strong>₹ 3,463.00</strong></td></tr>
+      <tr><td class="c">2</td><td>मसाला / नमक</td><td class="c">₹ 180.0 / kg</td><td class="r">₹ 402.30</td><td class="r">₹ 1,494.54</td><td class="r"><strong>₹ 1,896.84</strong></td></tr>
+      <tr><td class="c">3</td><td>आलू</td><td class="c">₹ 30.0 / kg</td><td class="r">₹ 318.66</td><td class="r">₹ 997.65</td><td class="r"><strong>₹ 1,316.31</strong></td></tr>
+      <tr><td class="c">4</td><td>हरी सब्जी</td><td class="c">₹ 39.0 / kg</td><td class="r">₹ 544.44</td><td class="r">₹ 1,765.49</td><td class="r"><strong>₹ 2,309.93</strong></td></tr>
+      <tr><td class="c">5</td><td>सोयाबीन</td><td class="c">₹ 92.0 / kg</td><td class="r">₹ 121.90</td><td class="r">₹ 565.80</td><td class="r"><strong>₹ 687.70</strong></td></tr>
+      <tr><td class="c">6</td><td>चना</td><td class="c">₹ 90.0 / kg</td><td class="r">₹ 1,044.72</td><td class="r">₹ 3,196.26</td><td class="r"><strong>₹ 4,240.98</strong></td></tr>
+      <tr><td class="c">7</td><td>तेल (सरसों तेल)</td><td class="c">₹ 189.98 / Lit</td><td class="r">₹ 707.72</td><td class="r">₹ 2,164.51</td><td class="r"><strong>₹ 2,872.23</strong></td></tr>
+      <tr><td class="c">8</td><td>जलावन</td><td class="c">₹ 14.0 / kg</td><td class="r">₹ 1,109.36</td><td class="r">₹ 3,457.26</td><td class="r"><strong>₹ 4,566.62</strong></td></tr>
+      <tr class="tot">
+        <td colspan="3" class="c">कुल महायोग (Total Expenditure)</td>
+        <td class="r">₹ 5,051.10</td>
+        <td class="r">₹ 16,302.51</td>
+        <td class="r">₹ 21,353.61</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="page">
+  <div class="banner">
+    <div class="banner-title">दिनवार सामग्री उपभोग पंजी (DAY-WISE CONSUMPTION REGISTER)</div>
+    <div class="banner-sub">माह: नवम्बर 2026 | प्रत्येक दिवस की छात्र संख्या एवं 1-5 तथा 6-8 अलग-अलग उपभोग विवरण</div>
+  </div>
+
+  <div class="days-grid">
+    
+    <div class="day-card">
+      <div class="day-hdr">
+        <span>सोमवार (Monday)</span>
+        <span>छात्र: I-V=158 | VI-VIII=367 (कुल 525)</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>सामग्री</th><th>I-V मात्रा</th><th>VI-VIII मात्रा</th><th>कुल मात्रा</th><th>कुल व्यय (₹)</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>चावल (Rice)</td>
+            <td class="r">15.800 kg</td>
+            <td class="r">55.050 kg</td>
+            <td class="r"><strong>70.850 kg</strong></td>
+            <td class="c">-</td>
+          </tr>
+          <tr>
+            <td>दाल</td>
+            <td class="r">3.160 kg</td>
+            <td class="r">11.010 kg</td>
+            <td class="r"><strong>14.170 kg</strong></td>
+            <td class="r">₹ 1,417.00</td>
+          </tr>
+          <tr>
+            <td>मसाला / नमक</td>
+            <td class="r">0.474 kg</td>
+            <td class="r">1.937 kg</td>
+            <td class="r"><strong>2.411 kg</strong></td>
+            <td class="r">₹ 433.98</td>
+          </tr>
+          <tr>
+            <td>आलू</td>
+            <td class="r">1.738 kg</td>
+            <td class="r">5.505 kg</td>
+            <td class="r"><strong>7.243 kg</strong></td>
+            <td class="r">₹ 217.29</td>
+          </tr>
+          <tr>
+            <td>हरी सब्जी</td>
+            <td class="r">6.320 kg</td>
+            <td class="r">22.020 kg</td>
+            <td class="r"><strong>28.340 kg</strong></td>
+            <td class="r">₹ 1,105.26</td>
+          </tr>
+          <tr>
+            <td>तेल</td>
+            <td class="r">0.790 Lit</td>
+            <td class="r">2.569 Lit</td>
+            <td class="r"><strong>3.359 Lit</strong></td>
+            <td class="r">₹ 638.14</td>
+          </tr>
+          <tr>
+            <td>जलावन</td>
+            <td class="r">15.800 kg</td>
+            <td class="r">55.050 kg</td>
+            <td class="r"><strong>70.850 kg</strong></td>
+            <td class="r">₹ 991.90</td>
+          </tr>
+          <tr class="d-tot">
+            <td colspan="4">सोमवार कुल व्यय</td>
+            <td class="r">₹ 4,803.57</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="day-card">
+      <div class="day-hdr">
+        <span>मंगलवार (Tuesday)</span>
+        <span>छात्र: I-V=53 | VI-VIII=123 (कुल 176)</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>सामग्री</th><th>I-V मात्रा</th><th>VI-VIII मात्रा</th><th>कुल मात्रा</th><th>कुल व्यय (₹)</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>चावल (Rice)</td>
+            <td class="r">5.300 kg</td>
+            <td class="r">18.450 kg</td>
+            <td class="r"><strong>23.750 kg</strong></td>
+            <td class="c">-</td>
+          </tr>
+          <tr>
+            <td>मसाला / नमक</td>
+            <td class="r">0.159 kg</td>
+            <td class="r">0.492 kg</td>
+            <td class="r"><strong>0.651 kg</strong></td>
+            <td class="r">₹ 117.18</td>
+          </tr>
+          <tr>
+            <td>आलू</td>
+            <td class="r">1.325 kg</td>
+            <td class="r">3.075 kg</td>
+            <td class="r"><strong>4.400 kg</strong></td>
+            <td class="r">₹ 132.00</td>
+          </tr>
+          <tr>
+            <td>सोयाबीन</td>
+            <td class="r">1.325 kg</td>
+            <td class="r">6.150 kg</td>
+            <td class="r"><strong>7.475 kg</strong></td>
+            <td class="r">₹ 687.70</td>
+          </tr>
+          <tr>
+            <td>तेल</td>
+            <td class="r">0.265 Lit</td>
+            <td class="r">0.984 Lit</td>
+            <td class="r"><strong>1.249 Lit</strong></td>
+            <td class="r">₹ 237.29</td>
+          </tr>
+          <tr>
+            <td>जलावन</td>
+            <td class="r">8.480 kg</td>
+            <td class="r">22.667 kg</td>
+            <td class="r"><strong>31.147 kg</strong></td>
+            <td class="r">₹ 436.06</td>
+          </tr>
+          <tr class="d-tot">
+            <td colspan="4">मंगलवार कुल व्यय</td>
+            <td class="r">₹ 1,610.23</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="day-card">
+      <div class="day-hdr">
+        <span>बुधवार (Wednesday)</span>
+        <span>छात्र: I-V=139 | VI-VIII=276 (कुल 415)</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>सामग्री</th><th>I-V मात्रा</th><th>VI-VIII मात्रा</th><th>कुल मात्रा</th><th>कुल व्यय (₹)</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>चावल (Rice)</td>
+            <td class="r">13.900 kg</td>
+            <td class="r">41.400 kg</td>
+            <td class="r"><strong>55.300 kg</strong></td>
+            <td class="c">-</td>
+          </tr>
+          <tr>
+            <td>मसाला / नमक</td>
+            <td class="r">0.417 kg</td>
+            <td class="r">1.380 kg</td>
+            <td class="r"><strong>1.797 kg</strong></td>
+            <td class="r">₹ 323.46</td>
+          </tr>
+          <tr>
+            <td>आलू</td>
+            <td class="r">1.390 kg</td>
+            <td class="r">4.140 kg</td>
+            <td class="r"><strong>5.530 kg</strong></td>
+            <td class="r">₹ 165.90</td>
+          </tr>
+          <tr>
+            <td>चना</td>
+            <td class="r">5.545 kg</td>
+            <td class="r">16.529 kg</td>
+            <td class="r"><strong>22.074 kg</strong></td>
+            <td class="r">₹ 1,986.66</td>
+          </tr>
+          <tr>
+            <td>तेल</td>
+            <td class="r">0.695 Lit</td>
+            <td class="r">1.932 Lit</td>
+            <td class="r"><strong>2.627 Lit</strong></td>
+            <td class="r">₹ 499.08</td>
+          </tr>
+          <tr>
+            <td>जलावन</td>
+            <td class="r">13.900 kg</td>
+            <td class="r">41.400 kg</td>
+            <td class="r"><strong>55.300 kg</strong></td>
+            <td class="r">₹ 774.20</td>
+          </tr>
+          <tr class="d-tot">
+            <td colspan="4">बुधवार कुल व्यय</td>
+            <td class="r">₹ 3,749.30</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="day-card">
+      <div class="day-hdr">
+        <span>गुरुवार (Thursday)</span>
+        <span>छात्र: I-V=139 | VI-VIII=292 (कुल 431)</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>सामग्री</th><th>I-V मात्रा</th><th>VI-VIII मात्रा</th><th>कुल मात्रा</th><th>कुल व्यय (₹)</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>चावल (Rice)</td>
+            <td class="r">13.900 kg</td>
+            <td class="r">43.800 kg</td>
+            <td class="r"><strong>57.700 kg</strong></td>
+            <td class="c">-</td>
+          </tr>
+          <tr>
+            <td>दाल</td>
+            <td class="r">2.780 kg</td>
+            <td class="r">8.760 kg</td>
+            <td class="r"><strong>11.540 kg</strong></td>
+            <td class="r">₹ 1,154.00</td>
+          </tr>
+          <tr>
+            <td>मसाला / नमक</td>
+            <td class="r">0.417 kg</td>
+            <td class="r">1.541 kg</td>
+            <td class="r"><strong>1.958 kg</strong></td>
+            <td class="r">₹ 352.44</td>
+          </tr>
+          <tr>
+            <td>आलू</td>
+            <td class="r">1.529 kg</td>
+            <td class="r">4.380 kg</td>
+            <td class="r"><strong>5.909 kg</strong></td>
+            <td class="r">₹ 177.27</td>
+          </tr>
+          <tr>
+            <td>हरी सब्जी</td>
+            <td class="r">5.560 kg</td>
+            <td class="r">17.520 kg</td>
+            <td class="r"><strong>23.080 kg</strong></td>
+            <td class="r">₹ 900.12</td>
+          </tr>
+          <tr>
+            <td>तेल</td>
+            <td class="r">0.695 Lit</td>
+            <td class="r">2.044 Lit</td>
+            <td class="r"><strong>2.739 Lit</strong></td>
+            <td class="r">₹ 520.36</td>
+          </tr>
+          <tr>
+            <td>जलावन</td>
+            <td class="r">13.900 kg</td>
+            <td class="r">43.800 kg</td>
+            <td class="r"><strong>57.700 kg</strong></td>
+            <td class="r">₹ 807.80</td>
+          </tr>
+          <tr class="d-tot">
+            <td colspan="4">गुरुवार कुल व्यय</td>
+            <td class="r">₹ 3,911.99</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="day-card">
+      <div class="day-hdr">
+        <span>शुक्रवार (Friday)</span>
+        <span>छात्र: I-V=152 | VI-VIII=317 (कुल 469)</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>सामग्री</th><th>I-V मात्रा</th><th>VI-VIII मात्रा</th><th>कुल मात्रा</th><th>कुल व्यय (₹)</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>चावल (Rice)</td>
+            <td class="r">15.200 kg</td>
+            <td class="r">47.550 kg</td>
+            <td class="r"><strong>62.750 kg</strong></td>
+            <td class="c">-</td>
+          </tr>
+          <tr>
+            <td>मसाला / नमक</td>
+            <td class="r">0.456 kg</td>
+            <td class="r">1.585 kg</td>
+            <td class="r"><strong>2.041 kg</strong></td>
+            <td class="r">₹ 367.38</td>
+          </tr>
+          <tr>
+            <td>आलू</td>
+            <td class="r">1.520 kg</td>
+            <td class="r">4.755 kg</td>
+            <td class="r"><strong>6.275 kg</strong></td>
+            <td class="r">₹ 188.25</td>
+          </tr>
+          <tr>
+            <td>चना</td>
+            <td class="r">6.063 kg</td>
+            <td class="r">18.985 kg</td>
+            <td class="r"><strong>25.048 kg</strong></td>
+            <td class="r">₹ 2,254.32</td>
+          </tr>
+          <tr>
+            <td>तेल</td>
+            <td class="r">0.760 Lit</td>
+            <td class="r">2.219 Lit</td>
+            <td class="r"><strong>2.979 Lit</strong></td>
+            <td class="r">₹ 565.95</td>
+          </tr>
+          <tr>
+            <td>जलावन</td>
+            <td class="r">15.200 kg</td>
+            <td class="r">47.550 kg</td>
+            <td class="r"><strong>62.750 kg</strong></td>
+            <td class="r">₹ 878.50</td>
+          </tr>
+          <tr class="d-tot">
+            <td colspan="4">शुक्रवार कुल व्यय</td>
+            <td class="r">₹ 4,254.40</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="day-card">
+      <div class="day-hdr">
+        <span>शनिवार (Saturday - खिचड़ी/चोखा)</span>
+        <span>छात्र: I-V=104 | VI-VIII=228 (कुल 332)</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>सामग्री</th><th>I-V मात्रा</th><th>VI-VIII मात्रा</th><th>कुल मात्रा</th><th>कुल व्यय (₹)</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>चावल (Rice)</td>
+            <td class="r">10.400 kg</td>
+            <td class="r">34.200 kg</td>
+            <td class="r"><strong>44.600 kg</strong></td>
+            <td class="c">-</td>
+          </tr>
+          <tr>
+            <td>दाल</td>
+            <td class="r">2.080 kg</td>
+            <td class="r">6.840 kg</td>
+            <td class="r"><strong>8.920 kg</strong></td>
+            <td class="r">₹ 892.00</td>
+          </tr>
+          <tr>
+            <td>मसाला / नमक</td>
+            <td class="r">0.312 kg</td>
+            <td class="r">1.368 kg</td>
+            <td class="r"><strong>1.680 kg</strong></td>
+            <td class="r">₹ 302.40</td>
+          </tr>
+          <tr>
+            <td>आलू</td>
+            <td class="r">3.120 kg</td>
+            <td class="r">11.400 kg</td>
+            <td class="r"><strong>14.520 kg</strong></td>
+            <td class="r">₹ 435.60</td>
+          </tr>
+          <tr>
+            <td>हरी सब्जी</td>
+            <td class="r">2.080 kg</td>
+            <td class="r">5.729 kg</td>
+            <td class="r"><strong>7.809 kg</strong></td>
+            <td class="r">₹ 304.55</td>
+          </tr>
+          <tr>
+            <td>तेल</td>
+            <td class="r">0.520 Lit</td>
+            <td class="r">1.644 Lit</td>
+            <td class="r"><strong>2.164 Lit</strong></td>
+            <td class="r">₹ 411.41</td>
+          </tr>
+          <tr>
+            <td>जलावन</td>
+            <td class="r">11.960 kg</td>
+            <td class="r">36.480 kg</td>
+            <td class="r"><strong>48.440 kg</strong></td>
+            <td class="r">₹ 678.16</td>
+          </tr>
+          <tr class="d-tot">
+            <td colspan="4">शनिवार कुल व्यय</td>
+            <td class="r">₹ 3,024.12</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grand-strip">
+    <span>मासिक कुल व्यय महायोग (6 कार्यदिवस / कुल 2,348 छात्र उपस्थिति)</span>
+    <span>₹ 21,353.61</span>
+  </div>
+
+  <div class="sig-row">
+    <div class="sig-box">हस्ताक्षर साधन सेवी / नोडल शिक्षक<br>दिनांक: ........................</div>
+    <div class="sig-box">हस्ताक्षर एवं मुहर प्रधानाध्यापक<br>दिनांक: ........................</div>
+  </div>
+</div>
+
+</body>
+</html>

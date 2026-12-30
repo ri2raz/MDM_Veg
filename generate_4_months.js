@@ -145,6 +145,64 @@ const monthsData = [
       { sr: 18, name: 'नमक (Salt)', qty: '4.943', unit: 'KG', rate: '15.00', tot: '74.14' },
       { sr: 19, name: 'जलावन (Firewood / Fuel)', qty: '454.409', unit: 'KG', rate: '14.00', tot: '6361.73' }
     ]
+  },
+  {
+    monthTitle: 'November 2026',
+    dateStr: '30 November 2026',
+    invNo: '2026-27 / 06',
+    refStr: '2-Nov-26',
+    grandTotal: '21,354.00',
+    words: 'INR TWENTY ONE THOUSAND THREE HUNDRED AND FIFTY FOUR ONLY',
+    items: [
+      { sr: 1, name: 'हल्दी पाउडर (Haldi Powder)', qty: '2.648', unit: 'KG', rate: '250.00', tot: '662.00' },
+      { sr: 2, name: 'धनिया पाउडर (Coriander Powder)', qty: '1.576', unit: 'KG', rate: '175.00', tot: '275.80' },
+      { sr: 3, name: 'मिक्स मसाला (Mix Masala)', qty: '1.054', unit: 'KG', rate: '340.00', tot: '358.36' },
+      { sr: 4, name: 'लाल मिर्च पाउडर (Red Chili Powder)', qty: '0.527', unit: 'KG', rate: '300.00', tot: '158.10' },
+      { sr: 5, name: 'सरसों तेल (Mustard Oil)', qty: '15.118', unit: 'Lit', rate: '190.00', tot: '2872.42' },
+      { sr: 6, name: 'सोया बड़ी (Soya Chunks)', qty: '7.475', unit: 'KG', rate: '92.00', tot: '687.70' },
+      { sr: 7, name: 'चना दाल (Chana Dal)', qty: '11.543', unit: 'KG', rate: '100.00', tot: '1154.30' },
+      { sr: 8, name: 'मूंग दाल (Moong Dal)', qty: '11.543', unit: 'KG', rate: '100.00', tot: '1154.30' },
+      { sr: 9, name: 'मसूर दाल (Masoor Dal)', qty: '11.544', unit: 'KG', rate: '100.00', tot: '1154.40' },
+      { sr: 10, name: 'लाल चना (Red Chana)', qty: '47.122', unit: 'KG', rate: '90.00', tot: '4240.98' },
+      { sr: 11, name: 'आलू (Potato)', qty: '43.877', unit: 'KG', rate: '30.00', tot: '1316.31' },
+      { sr: 12, name: 'प्याज (Onion)', qty: '14.807', unit: 'KG', rate: '39.00', tot: '577.47' },
+      { sr: 13, name: 'कद्दू (Pumpkin)', qty: '14.807', unit: 'KG', rate: '39.00', tot: '577.47' },
+      { sr: 14, name: 'झिंगा / नेनुआ (Vegetables)', qty: '14.807', unit: 'KG', rate: '39.00', tot: '577.47' },
+      { sr: 15, name: 'टमाटर (Tomato)', qty: '14.808', unit: 'KG', rate: '39.00', tot: '577.51' },
+      { sr: 16, name: 'सूखी मिर्च (Dry Chilli)', qty: '0.527', unit: 'KG', rate: '250.00', tot: '131.75' },
+      { sr: 17, name: 'जीरा (Cumin)', qty: '0.522', unit: 'KG', rate: '490.00', tot: '255.78' },
+      { sr: 18, name: 'नमक (Salt)', qty: '3.684', unit: 'KG', rate: '15.00', tot: '55.26' },
+      { sr: 19, name: 'जलावन (Firewood / Fuel)', qty: '326.187', unit: 'KG', rate: '14.00', tot: '4566.62' }
+    ]
+  },
+  {
+    monthTitle: 'December 2026',
+    dateStr: '31 December 2026',
+    invNo: '2026-27 / 07',
+    refStr: '1-Dec-26',
+    grandTotal: '31,625.00',
+    words: 'INR THIRTY ONE THOUSAND SIX HUNDRED AND TWENTY FIVE ONLY',
+    items: [
+      { sr: 1, name: 'हल्दी पाउडर (Haldi Powder)', qty: '3.799', unit: 'KG', rate: '250.00', tot: '949.75' },
+      { sr: 2, name: 'धनिया पाउडर (Coriander Powder)', qty: '2.278', unit: 'KG', rate: '175.00', tot: '398.65' },
+      { sr: 3, name: 'मिक्स मसाला (Mix Masala)', qty: '1.519', unit: 'KG', rate: '340.00', tot: '516.46' },
+      { sr: 4, name: 'लाल मिर्च पाउडर (Red Chili Powder)', qty: '0.760', unit: 'KG', rate: '300.00', tot: '228.00' },
+      { sr: 5, name: 'सरसों तेल (Mustard Oil)', qty: '22.642', unit: 'Lit', rate: '190.00', tot: '4301.98' },
+      { sr: 6, name: 'सोया बड़ी (Soya Chunks)', qty: '29.475', unit: 'KG', rate: '92.00', tot: '2711.70' },
+      { sr: 7, name: 'चना दाल (Chana Dal)', qty: '13.720', unit: 'KG', rate: '100.00', tot: '1372.00' },
+      { sr: 8, name: 'मूंग दाल (Moong Dal)', qty: '13.720', unit: 'KG', rate: '100.00', tot: '1372.00' },
+      { sr: 9, name: 'मसूर दाल (Masoor Dal)', qty: '13.720', unit: 'KG', rate: '100.00', tot: '1372.00' },
+      { sr: 10, name: 'लाल चना (Red Chana)', qty: '66.703', unit: 'KG', rate: '90.00', tot: '6003.27' },
+      { sr: 11, name: 'आलू (Potato)', qty: '65.019', unit: 'KG', rate: '30.00', tot: '1950.57' },
+      { sr: 12, name: 'प्याज (Onion)', qty: '18.066', unit: 'KG', rate: '39.00', tot: '704.57' },
+      { sr: 13, name: 'कद्दू (Pumpkin)', qty: '18.066', unit: 'KG', rate: '39.00', tot: '704.57' },
+      { sr: 14, name: 'झिंगा / नेनुआ (Vegetables)', qty: '18.066', unit: 'KG', rate: '39.00', tot: '704.57' },
+      { sr: 15, name: 'टमाटर (Tomato)', qty: '18.067', unit: 'KG', rate: '39.00', tot: '704.61' },
+      { sr: 16, name: 'सूखी मिर्च (Dry Chilli)', qty: '0.760', unit: 'KG', rate: '250.00', tot: '190.00' },
+      { sr: 17, name: 'जीरा (Cumin)', qty: '0.757', unit: 'KG', rate: '490.00', tot: '370.93' },
+      { sr: 18, name: 'नमक (Salt)', qty: '5.318', unit: 'KG', rate: '15.00', tot: '79.77' },
+      { sr: 19, name: 'जलावन (Firewood / Fuel)', qty: '499.257', unit: 'KG', rate: '14.00', tot: '6989.60' }
+    ]
   }
 ];
 

@@ -44,6 +44,28 @@ const monthsData = [
     items: [
       { sr: 1, name: 'अंडा / फल (Egg / Fruit)', qty: '602', unit: 'PCS', rate: '5.00', tot: '3,010.00' }
     ]
+  },
+  {
+    monthTitle: 'November 2026',
+    dateStr: '30 November 2026',
+    invNo: '2026-27 / ',
+    refStr: '2-Nov-26',
+    grandTotal: '2,345.00',
+    words: 'INR TWO THOUSAND THREE HUNDRED AND FORTY FIVE ONLY',
+    items: [
+      { sr: 1, name: 'अंडा / फल (Egg / Fruit)', qty: '469', unit: 'PCS', rate: '5.00', tot: '2,345.00' }
+    ]
+  },
+  {
+    monthTitle: 'December 2026',
+    dateStr: '31 December 2026',
+    invNo: '2026-27 / ',
+    refStr: '1-Dec-26',
+    grandTotal: '2,645.00',
+    words: 'INR TWO THOUSAND SIX HUNDRED AND FORTY FIVE ONLY',
+    items: [
+      { sr: 1, name: 'अंडा / फल (Egg / Fruit)', qty: '529', unit: 'PCS', rate: '5.00', tot: '2,645.00' }
+    ]
   }
 ];
 
